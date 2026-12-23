@@ -173,6 +173,8 @@ The research paper associated with this project is publicly available through Ze
 for Phishing URL Detection Using Lexical and
 Structural Features**
 
+<img width="2550" height="3300" alt="Paper" src="https://github.com/user-attachments/assets/bcc53bf6-a1ea-431e-9318-627e42488dac" />
+
 - **DOI:** https://doi.org/10.5281/zenodo.25554142
 - **Platform:** Zenodo
 
