@@ -36,7 +36,7 @@ phishing-url-detection-ml/
 
 The `processed_data/` directory is generated locally when running the feature extraction scripts. It is not included in the repository.
 
-The `models/` directory contains the trained models and their corresponding scalers for both feature configurations.
+The `models/` directory is generated locally when running the evaluation script. It is not included in the repository.
 
 ## Dataset
 
