@@ -3,8 +3,8 @@ message: "If you use this software in your research, please cite it using the in
 title: "Phishing URL Detection Using Machine Learning"
 type: software
 authors:
-  - family-names: "[YOUR LAST NAME]"
-    given-names: "[YOUR FIRST NAME]"
+  - family-names: "Hernández Hernández"
+    given-names: "Emiliano"
 version: 1.0.0
 repository-code: "https://github.com/USERNAME/phishing-url-detection-ml"
 abstract: >
