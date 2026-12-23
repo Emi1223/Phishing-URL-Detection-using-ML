@@ -1,14 +1,15 @@
+
+import argparse
 import time
 import numpy as np
 import pandas as pd
 import joblib
 from pathlib import Path
-from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, PrecisionRecallDisplay
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import RandomForestClassifier 
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -19,19 +20,35 @@ from sklearn.metrics import (
 )
 from xgboost import XGBClassifier
 
-df = pd.read_csv(r"")
-df = df.drop(columns=["Unnamed: 0"], errors='ignore')
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--input", required=True, help="Path to processed dataset (.csv)")
+parser.add_argument("--features", required=True, choices=["6", "18"], help="Feature configuration")
+args = parser.parse_args()
+
+MODEL_DIR = PROJECT_ROOT / "models" / f"{args.features}_features"
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
+
+df = pd.read_csv(args.input)
+df = df.drop(columns=["Unnamed: 0"], errors="ignore")
+
 TARGET_COL = "label"
 X = df.drop(columns=[TARGET_COL])
 y = df[TARGET_COL]
 
-X_trainval, X_test, y_trainval, y_test = train_test_split(X, y, test_size=0.20, stratify=y, random_state=42)
-X_train, X_val, y_train, y_val = train_test_split(X_trainval, y_trainval, test_size=0.25, stratify=y_trainval, random_state=42)
+X_trainval, X_test, y_trainval, y_test = train_test_split(
+    X, y, test_size=0.20, stratify=y, random_state=42
+)
+X_train, X_val, y_train, y_val = train_test_split(
+    X_trainval, y_trainval, test_size=0.25, stratify=y_trainval, random_state=42
+)
 
 scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_val_scaled = scaler.transform(X_val)
-X_test_scaled = scaler.transform(X_test)
+
+joblib.dump(scaler, MODEL_DIR / "StandardScaler.joblib")
 
 models = {
     "LogisticRegression": (
@@ -64,9 +81,9 @@ models = {
     "KNN": (
         KNeighborsClassifier(
             n_neighbors=50,
-            algorithm='kd_tree',
+            algorithm="kd_tree",
             n_jobs=-1,
-            weights='distance'
+            weights="distance"
         ),
         X_train_scaled,
         X_val_scaled,
@@ -76,7 +93,7 @@ models = {
         RandomForestClassifier(
             n_estimators=120,
             random_state=42,
-            criterion='log_loss',
+            criterion="log_loss",
             max_depth=30,
             n_jobs=-1
         ),
@@ -87,11 +104,13 @@ models = {
 
 results = []
 y_val_phishing = (y_val == 0).astype(int)
+
 for name, (model, x_tr, x_va) in models.items():
     t0 = time.perf_counter()
     model.fit(x_tr, y_train)
     train_time = time.perf_counter() - t0
 
+    joblib.dump(model, MODEL_DIR / f"{name}.joblib")
 
     t1 = time.perf_counter()
     umbral = 0.75
@@ -109,6 +128,8 @@ for name, (model, x_tr, x_va) in models.items():
         "Train_s": round(train_time, 3),
         "Infer_s": round(infer_time, 4),
     })
+
 results_df = pd.DataFrame(results)
 print(results_df.to_string(index=False))
+print(f"\nModels and scaler saved to: {MODEL_DIR}")
 
