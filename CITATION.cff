@@ -7,7 +7,7 @@ authors:
     given-names: "Emiliano"
 version: 1.0.0
 doi: "10.5281/zenodo.25553007"
-repository-code: "https://github.com/Emi1223/phishing-url-detection-ml"
+repository-code: "https://github.com/Emi1223/Phishing-Url-Detection-using-ML"
 url: "https://doi.org/10.5281/zenodo.25553007"
 abstract: >
   This repository contains the source code and trained models developed
