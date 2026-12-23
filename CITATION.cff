@@ -6,7 +6,7 @@ authors:
   - family-names: "Hernández Hernández"
     given-names: "Emiliano"
 version: 1.0.0
-repository-code: "https://github.com/USERNAME/phishing-url-detection-ml"
+repository-code: "https://github.com/Emi1223/phishing-url-detection-ml"
 abstract: >
   This repository contains the source code and trained models developed
   for a comparative analysis of machine learning models for phishing URL
