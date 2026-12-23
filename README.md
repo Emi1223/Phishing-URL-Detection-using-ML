@@ -1,12 +1,16 @@
+
 # Phishing URL Detection Using Machine Learning
 
-This repository contains the source code and trained models developed for the research project *Comparative Analysis of Machine Learning Models for Phishing URL Detection Using Lexical and Structural Features*.
+This project presents a comparative analysis of different machine learning models for phishing URL detection using lexical and structural URL features.
 
-The main objective of this project is to compare different machine learning models for phishing URL detection using lexical and structural characteristics extracted directly from URLs.
+Two feature configurations were developed and evaluated:
 
-Two feature configurations are implemented: one using 6 lexical features and another using 18 lexical and structural features. The same models and evaluation methodology are used in both configurations.
+- **6 Features:** A basic configuration based on URL character counts.
+- **18 Features:** An extended configuration that includes additional URL structure characteristics.
 
-## Project Structure
+The objective is to compare the performance of different machine learning algorithms under both configurations.
+
+## Repository Structure
 
 ```text
 phishing-url-detection-ml/
@@ -21,35 +25,55 @@ phishing-url-detection-ml/
 │   ├── 6_features/
 │   └── 18_features/
 │
-├── requirements.txt
+├── processed_data/
+│
 ├── README.md
 ├── LICENSE
+├── requirements.txt
 ├── CITATION.cff
 └── .gitignore
 ```
 
+The `processed_data/` directory is generated locally when running the feature extraction scripts. It is not included in the repository.
+
+The `models/` directory contains the trained models and their corresponding scalers for both feature configurations.
+
 ## Dataset
 
-This project uses the [PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset).
+The project uses the [PhiUSIIL Phishing URL Dataset](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset), available through the UCI Machine Learning Repository.
 
 The original dataset is not included in this repository and must be downloaded separately.
 
 The dataset must contain the following columns:
 
-- `URL`: Original URL used for feature extraction.
-- `label`: Class assigned to each URL.
+- `URL`: Original URL.
+- `label`: URL classification label.
 
-The classification labels are:
+The labels are defined as follows:
 
-- `0`: Phishing (malicious URL).
-- `1`: Legitimate (benign URL).
+- `0`: Phishing (malicious).
+- `1`: Legitimate (benign).
 
 ## Requirements
 
 - Python 3.14.5
-- The dependencies listed in `requirements.txt`.
+- pandas 3.1.2
+- numpy 2.4.6
+- scikit-learn 1.10.0
+- xgboost 3.4.1
+- joblib 1.6.0
+- tldextract 5.4.0
 
-To install the required libraries, run:
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/USERNAME/phishing-url-detection-ml.git
+cd phishing-url-detection-ml
+```
+
+Install the required dependencies:
 
 ```bash
 py -3.14 -m pip install -r requirements.txt
@@ -57,31 +81,43 @@ py -3.14 -m pip install -r requirements.txt
 
 ## Usage
 
-All scripts must be executed from the root directory of the repository.
+All commands should be executed from the repository's root directory.
 
 ### 1. Feature Extraction
 
-The repository includes two scripts for extracting URL characteristics.
+The feature extraction scripts generate the processed datasets from the original PhiUSIIL dataset.
 
-**6 Features**
-
-```bash
-python src/generate_6_features.py --input "path/to/PhiUSIIL_Phishing_URL_Dataset.zip"
-```
-
-**18 Features**
+**6 Features:**
 
 ```bash
-python src/generate_18_features.py --input "path/to/PhiUSIIL_Phishing_URL_Dataset.zip"
+python src/generate_6_features.py --input "PATH_TO_DATASET"
 ```
 
-Both scripts generate a processed CSV file inside the `processed_data/` directory.
+**18 Features:**
+
+```bash
+python src/generate_18_features.py --input "PATH_TO_DATASET"
+```
+
+The generated CSV files are saved automatically inside `processed_data/`.
 
 ### 2. Model Evaluation
 
-The evaluation script trains five machine learning models using the selected feature configuration.
+The evaluation script trains five machine learning models, evaluates them using the validation set, and saves the trained models and scaler.
 
-The models are:
+**6 Features:**
+
+```bash
+python src/evaluation.py --input processed_data/processed_6_features.csv --features 6
+```
+
+**18 Features:**
+
+```bash
+python src/evaluation.py --input processed_data/processed_18_features.csv --features 18
+```
+
+The evaluated models are:
 
 - Logistic Regression
 - Decision Tree
@@ -89,60 +125,60 @@ The models are:
 - K-Nearest Neighbors (KNN)
 - XGBoost
 
-To evaluate the 6-feature configuration:
-
-```bash
-python src/evaluation.py --input processed_data/processed_6_features.csv --features 6
-```
-
-To evaluate the 18-feature configuration:
-
-```bash
-python src/evaluation.py --input processed_data/processed_18_features.csv --features 18
-```
-
-The trained models and the corresponding StandardScaler are automatically saved in their respective directories inside `models/`.
-
-### 3. Model Testing
-
-The testing script loads the previously saved models and evaluates their performance using the test set.
-
-**6 Features**
-
-```bash
-python src/testing.py --input processed_data/processed_6_features.csv --features 6
-```
-
-**18 Features**
-
-```bash
-python src/testing.py --input processed_data/processed_18_features.csv --features 18
-```
-
-The evaluation and testing scripts use the same stratified 60/20/20 data partitioning strategy, with a fixed random state of 42.
-
-The classification threshold is set to 0.75, and phishing URLs are treated as the positive class when calculating the evaluation metrics.
-
-## Evaluation Metrics
-
-The following metrics are calculated:
+The evaluation includes the following metrics:
 
 - Accuracy
 - Precision
 - Recall
 - F1-score
 - ROC-AUC
-- Training time (evaluation only).
-- Inference time.
+- Training time
+- Inference time
+
+The trained models and scaler are saved in their corresponding directories inside `models/`.
+
+### 3. Model Testing
+
+The testing script loads the previously saved models and scaler to evaluate their performance on the test set.
+
+**6 Features:**
+
+```bash
+python src/testing.py --input processed_data/processed_6_features.csv --features 6
+```
+
+**18 Features:**
+
+```bash
+python src/testing.py --input processed_data/processed_18_features.csv --features 18
+```
+
+The testing script does not train new models. It uses the saved models generated by the evaluation script.
+
+For reproducibility, use the same processed dataset and maintain its original row order when running both scripts.
 
 ## Notes
 
 - The original dataset must be downloaded separately.
 - Processed datasets are generated locally and are not included in the repository.
-- The `evaluation.py` script must be executed before `testing.py` to generate the trained models and scaler.
-- The same processed dataset must be used for both evaluation and testing to preserve the original data partitioning.
-- The saved models are separated according to their feature configuration.
+- The evaluation script must be executed before testing.
+- Trained models and scalers are provided in the repository.
+- Both feature configurations use the same evaluation and testing procedures.
+
+## Citation
+
+If you use this software in your research, please cite the project using its conceptual DOI:
+
+**Conceptual DOI:**  
+https://doi.org/10.5281/zenodo.25553006
+
+For reference to the specific archived version:
+
+**Version DOI:**  
+https://doi.org/10.5281/zenodo.25553007
+
+The citation metadata is also available in `CITATION.cff`.
 
 ## License
 
-This project is distributed under the license specified in the `LICENSE` file.
+This project is licensed under the MIT License. See the `LICENSE` file for more information.
