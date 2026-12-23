@@ -69,7 +69,7 @@ The labels are defined as follows:
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/phishing-url-detection-ml.git
+git clone https://github.com/Emi1223/phishing-url-detection-ml.git
 cd phishing-url-detection-ml
 ```
 
