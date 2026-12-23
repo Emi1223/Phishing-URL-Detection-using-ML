@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the information below."
+title: "Phishing URL Detection Using Machine Learning"
+type: software
+authors:
+  - family-names: "[YOUR LAST NAME]"
+    given-names: "[YOUR FIRST NAME]"
+version: 1.0.0
+repository-code: "https://github.com/USERNAME/phishing-url-detection-ml"
+abstract: >
+  This repository contains the source code and trained models developed
+  for a comparative analysis of machine learning models for phishing URL
+  detection using lexical and structural features.
