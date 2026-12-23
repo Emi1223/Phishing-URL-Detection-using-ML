@@ -51,5 +51,5 @@ def url_final_clean(url):
 
 URL_DataSet_Clean = ((urls.apply(url_final_clean)).tolist())
 URL_DataSet = pd.DataFrame(URL_DataSet_Clean)
-URL_DataSet = pd.concat([url_temp, datos["label"]], axis=1)
+URL_DataSet = pd.concat([URL_DataSet, datos["label"]], axis=1)
 URL_DataSet = URL_DataSet.drop_duplicates(subset=["Original_URL:"])
