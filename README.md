@@ -165,17 +165,25 @@ For reproducibility, use the same processed dataset and maintain its original ro
 - Trained models and scalers are provided in the repository.
 - Both feature configurations use the same evaluation and testing procedures.
 
-## Citation
+## Publication
 
-If you use this software in your research, please cite the project using its conceptual DOI:
+The research paper associated with this project is publicly available through Zenodo:
 
-**Conceptual DOI:**  
-https://doi.org/10.5281/zenodo.25553006
+**Comparative Analysis of Machine Learning Models
+for Phishing URL Detection Using Lexical and
+Structural Features**
 
-For reference to the specific archived version:
+- **DOI:** https://doi.org/10.5281/zenodo.25554142
+- **Platform:** Zenodo
 
-**Version DOI:**  
-https://doi.org/10.5281/zenodo.25553007
+If you use this work in your research, please cite the paper using its DOI.
+
+## Software Citation
+
+The source code and trained models are archived in Zenodo:
+
+- **Software DOI:** https://doi.org/10.5281/zenodo.25553007
+- **Conceptual DOI:** https://doi.org/10.5281/zenodo.25553006
 
 The citation metadata is also available in `CITATION.cff`.
 
