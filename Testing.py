@@ -13,7 +13,6 @@ from sklearn.metrics import (
     roc_auc_score
 )
 df = pd.read_csv(r"")
-figuras = Path(r"")
 df = df.drop(columns=["Unnamed: 0"], errors='ignore')
 modelos_dir = Path(r"")
 modelos_dir.mkdir(parents=True, exist_ok=True)
