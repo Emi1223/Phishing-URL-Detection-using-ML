@@ -69,8 +69,8 @@ The labels are defined as follows:
 Clone the repository:
 
 ```bash
-git clone https://github.com/Emi1223/phishing-url-detection-ml.git
-cd phishing-url-detection-ml
+git clone https://github.com/Emi1223/Phishing-Url-Detection-using-ML.git
+cd Phishing-Url-Detection-using-ML
 ```
 
 Install the required dependencies:
