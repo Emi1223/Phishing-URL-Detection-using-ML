@@ -1,7 +1,6 @@
 import time
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import joblib
 from pathlib import Path
 from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay, PrecisionRecallDisplay
@@ -20,8 +19,7 @@ from sklearn.metrics import (
 )
 from xgboost import XGBClassifier
 
-df = pd.read_csv(r"C:\Users\helen\Downloads\ProcessedDataforTestWithoutURLs.csv")
-figuras = Path(r"C:\Users\helen\Downloads")
+df = pd.read_csv(r"")
 df = df.drop(columns=["Unnamed: 0"], errors='ignore')
 TARGET_COL = "label"
 X = df.drop(columns=[TARGET_COL])
