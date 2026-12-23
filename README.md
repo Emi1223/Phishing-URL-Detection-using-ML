@@ -162,7 +162,7 @@ For reproducibility, use the same processed dataset and maintain its original ro
 - The original dataset must be downloaded separately.
 - Processed datasets are generated locally and are not included in the repository.
 - The evaluation script must be executed before testing.
-- Trained models and scalers are provided in the repository.
+- Trained models and scalers are not provided in the repository.
 - Both feature configurations use the same evaluation and testing procedures.
 
 ## Publication
