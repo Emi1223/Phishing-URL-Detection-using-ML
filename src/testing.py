@@ -24,6 +24,7 @@ MODELS_DIR = PROJECT_ROOT / "models" / f"{args.features}_features"
 
 df = pd.read_csv(args.input)
 df = df.drop(columns=["Unnamed: 0"], errors="ignore")
+df = df.drop(columns=["Original_URL:"])
 
 TARGET_COL = "label"
 X = df.drop(columns=[TARGET_COL])
