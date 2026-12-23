@@ -31,6 +31,7 @@ MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(args.input)
 df = df.drop(columns=["Unnamed: 0"], errors="ignore")
+df = df.drop(columns=["Original_URL:"])
 
 TARGET_COL = "label"
 X = df.drop(columns=[TARGET_COL])
