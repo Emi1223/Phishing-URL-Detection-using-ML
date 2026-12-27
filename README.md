@@ -12,6 +12,8 @@ The objective is to compare the performance of different machine learning algori
 
 ## Repository Structure
 
+[![Architecture diagram of emi1223/phishing-url-detection-using-ml](https://gitdiagram.com/emi1223/phishing-url-detection-using-ml/diagram.png)](https://gitdiagram.com/emi1223/phishing-url-detection-using-ml?utm_source=readme&utm_medium=picture)
+
 ```text
 phishing-url-detection-ml/
 │
